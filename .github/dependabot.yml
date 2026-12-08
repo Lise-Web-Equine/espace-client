@@ -1,0 +1,38 @@
+version: 2
+
+updates:
+  # Dépendances du projet (pnpm utilise l'écosystème npm)
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Europe/Paris
+    open-pull-requests-limit: 10
+    # Uniquement les versions majeures : on ignore les mineures et les correctifs
+    ignore:
+      - dependency-name: '*'
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-patch
+    labels:
+      - dependencies
+    commit-message:
+      prefix: chore(deps)
+
+  # Actions GitHub utilisées dans les workflows
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+      day: monday
+      timezone: Europe/Paris
+    ignore:
+      - dependency-name: '*'
+        update-types:
+          - version-update:semver-minor
+          - version-update:semver-patch
+    labels:
+      - dependencies
+    commit-message:
+      prefix: chore(ci)
