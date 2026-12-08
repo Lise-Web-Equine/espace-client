@@ -1,6 +1,15 @@
 name: ci
 
-on: push
+on:
+  push:
+    branches: [main]
+  # Vérifie aussi les PR, dont celles ouvertes par Dependabot
+  pull_request:
+
+# Annule l'exécution précédente si un nouveau push arrive sur la même branche
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 jobs:
   ci:
@@ -25,10 +34,13 @@ jobs:
           cache: pnpm
 
       - name: Install dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
 
       - name: Lint
         run: pnpm run lint
 
       - name: Typecheck
         run: pnpm run typecheck
+
+      - name: Build
+        run: pnpm run build
