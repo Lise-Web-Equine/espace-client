@@ -5,14 +5,6 @@ export default defineNuxtConfig({
     '@nuxt/ui',
     '@nuxtjs/supabase'
   ],
-  
-  supabase: {
-    redirectOptions: {
-      login: '/connexion',
-      callback: '/',
-      exclude: [],
-    },
-  },
 
   devtools: {
     enabled: true
@@ -42,6 +34,14 @@ export default defineNuxtConfig({
         commaDangle: 'never',
         braceStyle: '1tbs'
       }
+    }
+  },
+
+  supabase: {
+    redirectOptions: {
+      login: '/connexion',
+      callback: '/',
+      exclude: []
     }
   }
 })
